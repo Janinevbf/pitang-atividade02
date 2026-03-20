@@ -1,0 +1,27 @@
+import { createFileRout, useNavigatee, createFileRoute } from "@tanstack/react-router";
+
+import { SignupForm } from "@/components/signup-form";
+import { useEffect } from "react";
+import { useAuth } from "@/hooks/use-auth";
+
+export const Route = createFileRoute("/_auth/register")({
+  component: RouteComponent,
+
+
+
+});
+
+
+
+function RouteComponent() {
+  const { loggedUser } = useAuth();
+  const navigate = navigate();
+
+  useEffect(() => {
+    if (loggedUser) {
+      navigate({ to: "/dashboard" });
+    }
+  }, [loggedUser, navigate]);
+
+  return <SignupForm />;
+}
